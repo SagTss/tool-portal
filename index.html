@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- script-src がゆるいのは、ツールを動かす枠がこの決まりを引き継ぐため。この画面では、読み込んだ文字をHTMLとして扱わない。 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' data: blob:; style-src 'self' 'unsafe-inline' data: blob:; img-src 'self' data: blob:; media-src data: blob:; font-src data: blob:; connect-src 'self' https://api.github.com data: blob:; worker-src 'self' blob: data:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191a1c" media="(prefers-color-scheme: dark)">
+<title>ツール置き場</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<form id="setup" hidden>
+  <h1>ツール置き場</h1>
+  <p>自分のツールを読むための鍵を、この端末に入れます。最初の1回だけです。</p>
+  <ol>
+    <li><a href="https://github.com/settings/personal-access-tokens/new?name=tool-portal&amp;contents=read&amp;expires_in=366" target="_blank" rel="noopener noreferrer">GitHubで鍵を作る</a></li>
+    <li>「Only select repositories」で <b>web-tools</b> だけを選ぶ</li>
+    <li>権限が「Contents: Read-only」なのを確かめて作り、下に貼る</li>
+  </ol>
+  <label for="key">鍵</label>
+  <input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" required>
+  <button class="primary">つなぐ</button>
+  <p id="setup-error" class="error" role="alert"></p>
+  <p class="muted">鍵はこの端末のブラウザの中だけに置き、GitHub以外には送りません。</p>
+</form>
+
+<main id="home" hidden>
+  <header>
+    <h1>ツール置き場</h1>
+    <button id="reload" type="button">更新</button>
+    <button id="options" type="button" aria-haspopup="dialog">設定</button>
+  </header>
+  <input id="search" type="search" placeholder="ツールを探す" aria-label="ツールを探す" autocomplete="off">
+  <div id="kinds" role="group" aria-label="分類"></div>
+  <p id="note" class="muted" role="status"></p>
+  <ul id="list"></ul>
+</main>
+
+<section id="tool" hidden>
+  <header>
+    <button id="back" type="button" aria-label="一覧に戻る">←</button>
+    <h1 id="tool-name"></h1>
+    <button id="again" type="button">最初から</button>
+  </header>
+  <p id="tool-note" role="status"></p>
+  <div id="stage"></div>
+</section>
+
+<dialog id="settings" aria-labelledby="settings-title">
+  <h2 id="settings-title">設定</h2>
+  <p id="who" class="muted"></p>
+  <button id="forget" type="button" class="danger">この端末から鍵とデータを消す</button>
+  <p class="muted">お気に入りと、ツールが覚えている設定も消えます。GitHubのツールは消えません。</p>
+  <form method="dialog"><button>閉じる</button></form>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
